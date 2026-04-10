@@ -1,0 +1,7 @@
+.env
+venv/
+__pycache__/
+*.pyc
+完成1.png
+完成2.png
+完成3.png
