@@ -1,25 +1,53 @@
 # AI Multi-API Text Summarizer
 
-## Overview
-
-This project is a simple text summarization tool built with Python.
-It uses multiple AI APIs to generate bullet-point summaries in Traditional Chinese.
-
-If one API fails (e.g., quota limit or service unavailable), the system automatically switches to another available provider.
+A Python-based LLM application that summarizes text into Traditional Chinese bullet points using multiple AI providers, with automatic fallback for improved service robustness.
 
 ---
 
-## Features
+## Overview
 
-* Summarize text into bullet points
-* Supports multiple AI APIs:
+This project demonstrates lightweight LLM service orchestration and API integration in a practical summarization scenario.
 
-  * Hugging Face
-  * Google Gemini
-  * OpenRouter
-* Automatic fallback when API fails
-* Environment variable management with `.env`
-* Simple CLI interface
+It supports multiple providers:
+
+- Hugging Face
+- Google Gemini
+- OpenRouter
+
+If one provider fails due to quota limits, service unavailability, or response issues, the system automatically switches to another available provider.
+
+---
+
+## Key Features
+
+- Multi-provider LLM integration
+- Automatic fallback across providers
+- Traditional Chinese bullet-point summarization
+- Environment-based API key management with `.env`
+- Simple CLI workflow for local testing
+
+---
+
+## Project Value
+
+This project demonstrates practical experience in:
+
+- integrating multiple LLM APIs
+- handling provider fallback logic
+- managing environment-based configuration
+- building a simple but extensible application workflow
+
+---
+
+## System Design Perspective
+
+This project is not focused on model training.  
+Instead, it emphasizes application-layer AI engineering:
+
+- integrating multiple external AI services
+- improving robustness through fallback routing
+- structuring provider-specific logic into reusable modules
+- building a practical text-processing workflow
 
 ---
 
@@ -28,9 +56,9 @@ If one API fails (e.g., quota limit or service unavailable), the system automati
 ```text
 main.py
 providers/
-  ¢u¢w huggingface_provider.py
-  ¢u¢w gemini_provider.py
-  ¢|¢w openrouter_provider.py
+â”œâ”€â”€ huggingface_provider.py
+â”œâ”€â”€ gemini_provider.py
+â””â”€â”€ openrouter_provider.py
 ```
 
 ---
@@ -87,9 +115,11 @@ Artificial intelligence is changing education and healthcare. Companies are focu
 
 * API keys are required to run this project
 * Free-tier APIs may have rate limits or availability issues
+* The fallback mechanism is designed to improve reliability when one provider is temporarily unavailable
 
 ---
 
 ## Author
 
-This project is built for learning and practicing API integration and system design.
+This project was built to demonstrate practical skills in LLM API integration, fallback handling, and lightweight AI application design.
+
